@@ -24,5 +24,10 @@
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
     "noEmit": true
+  },
+  "vueCompilerOptions": {
+    "strictTemplates": true,
+    "strictComponentAttrs": true,
+    "fallthroughAttributes": false
   }
 }

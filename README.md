@@ -87,6 +87,16 @@ pnpm add -D @kkulebaev/tsconfig typescript
 | `allowImportingTsExtensions` | `true` | Разрешает `import './foo.ts'` (скрипты, сгенерированный код) |
 | `noEmit` | `true` | Идёт в паре с предыдущим — `tsc` только type-check'ает, JS эмитят Vite/esbuild |
 
+## Vue compiler options
+
+| Option | Value | Rationale |
+|--------|-------|-----------|
+| `strictTemplates` | `true` | Ошибка на неизвестные компоненты, props, события и атрибуты в шаблонах |
+| `strictComponentAttrs` | `true` | Нужен только [Vize](https://github.com/ubugeeei-prod/vize) (tsrs): по умолчанию его `strictTemplates` пропускает на компоненте любое имя нативного HTML-атрибута (`inert`, `title`, `href`), а vue-tsc их отклоняет. Опция убирает это послабление. vue-tsc её не читает |
+| `fallthroughAttributes` | `false` | В vue-tsc это значение по умолчанию. Vize при незаданной опции и `strictComponentAttrs` разрешает атрибуты корневого элемента SFC, поэтому `false` задан явно. Вместе с предыдущей опцией vue-tsc и Vize принимают одинаковый набор атрибутов ([vize#14677](https://github.com/ubugeeei-prod/vize/issues/14677)) |
+
+Атрибуты, которые проект пробрасывает на компоненты намеренно, разрешаются расширением `ComponentCustomProps` в модуле `vue`.
+
 ## Compatibility
 
 Пресет рассчитан на **`--noEmit` stack**: JavaScript эмитят Vite/esbuild, `vue-tsc` используется только для type-check.
