@@ -4,6 +4,13 @@
 через [release-please](https://github.com/googleapis/release-please) на основе
 [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.1.0](https://github.com/kkulebaev/tsconfig/compare/v1.0.0...v1.1.0) (2026-12-10)
+
+
+### Features
+
+* **vue:** add vueCompilerOptions for strict component attributes ([a4fa9f4](https://github.com/kkulebaev/tsconfig/commit/a4fa9f4af085a5be0f03575b39d44e49543d72a8))
+
 ## [1.0.0](https://github.com/kkulebaev/tsconfig/compare/v0.3.0...v1.0.0) (2026-06-02)
 
 
